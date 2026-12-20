@@ -28,7 +28,7 @@ Here `~` means your home folder. Project paths start at the repository root. Pic
 
 > Show what happens when someone submits a train fare without a receipt. Follow the same expense all the way to approval.
 
-<video controls src="https://github.com/user-attachments/assets/fd231cc1-d61e-4154-bd16-4ac0aec40716" width="810" aria-label="A missing receipt, from submission to approval"></video>
+https://github.com/user-attachments/assets/fd231cc1-d61e-4154-bd16-4ac0aec40716
 
 **Turn on sound for narration** · [Download the MP4 (46 seconds, 2.5 MB)](https://raw.githubusercontent.com/torreyleonard/feature-walkthrough/media/expense-review.mp4)
 
