@@ -1,12 +1,17 @@
 # Feature Walkthrough
 
-Give a reviewer a narrated screen recording of the feature they’re about to use. Start at the real entry point, follow one example through the product, then reopen the result to show what changed.
+Turn a working feature into a narrated product demo with Codex or Claude Code. The agent follows one task through your app, records the screen at normal speed, and checks the finished MP4.
 
-> A teammate submits an expense without a receipt. The reviewer requests one. Back in the teammate’s account, the same expense now shows what to do next.
+## Install
 
-That’s the shape of a walkthrough. One story at normal speed, with a voice explaining the decisions as they happen. A small fix might need twenty seconds. A release can span multiple roles and include chapters.
+```sh
+npx -y skills add torreyleonard/feature-walkthrough -g -a codex claude-code -y
+```
 
-## Install one file
+Run once with [Node.js](https://nodejs.org/) and Git to install for both agents across your projects. The [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) skips confirmation, so back up local edits before reinstalling.
+
+<details>
+<summary>Install manually or for a single project</summary>
 
 Open [SKILL.md](SKILL.md) and copy the **raw Markdown**, including the opening YAML block, into one of these locations. Create the parent directories if needed. The file contains the complete method, sample timelines, and optional narration and export code. Nothing else from this repository is needed at runtime.
 
@@ -17,15 +22,36 @@ Open [SKILL.md](SKILL.md) and copy the **raw Markdown**, including the opening Y
 
 Here `~` means your home folder. Project paths start at the repository root. Pick one scope per agent. If you use both agents, you can point both skill folders at the same local checkout with directory symlinks.
 
-To install from GitHub, paste this request into Codex or Claude Code.
+</details>
 
-```text
-Install feature-walkthrough for my user account from
-https://github.com/torreyleonard/feature-walkthrough
-Read the root SKILL.md and copy it into your personal skills directory
-under feature-walkthrough/SKILL.md. Preserve any existing customizations.
-Confirm that the skill is discoverable. Do not start a recording yet.
-```
+## Watch an example
+
+> Show what happens when someone submits a train fare without a receipt. Follow the same expense all the way to approval.
+
+https://github.com/user-attachments/assets/fd231cc1-d61e-4154-bd16-4ac0aec40716
+
+*One continuous 46-second Mac recording of a sample app, with fictional data and narration generated locally using Kokoro.*
+
+<details>
+<summary>Read the transcript</summary>
+
+**0:00** What happens if you submit an expense without a receipt? Let’s follow Alex’s train fare in this sample app.
+
+**0:06** I’ll switch to Nora, who reviews expenses. She can ask for the missing receipt right here on the charge.
+
+**0:12** She adds a quick note, so Alex knows exactly what to send.
+
+**0:17** Back in Alex’s account, the request is waiting on that same Lakeside Rail expense.
+
+**0:22** The receipt inbox has already picked out a match. Same date, same eighty-six dollars and forty cents.
+
+**0:29** Alex can attach it and send it back without filling out the form again.
+
+**0:33** Nora opens the ticket. It’s the trip from Portland to Seattle, and the fare matches. She can approve it.
+
+**0:40** Back in Alex’s account, you can see who approved the fare, and the receipt is still attached.
+
+</details>
 
 ## Try it
 
