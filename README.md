@@ -28,12 +28,12 @@ Here `~` means your home folder. Project paths start at the repository root. Pic
 
 > Show what happens when someone submits a train fare without a receipt. Follow the same expense all the way to approval.
 
+**Unmute the player to hear the narration.** This is one continuous Mac screen recording of a working sample app with fictional data. Kokoro generated the voice locally.
+
 https://github.com/user-attachments/assets/fd231cc1-d61e-4154-bd16-4ac0aec40716
 
-*One continuous 46-second Mac recording of a sample app, with fictional data and narration generated locally using Kokoro.*
-
 <details>
-<summary>Read the transcript</summary>
+<summary>Read the transcript (0:46)</summary>
 
 **0:00** What happens if you submit an expense without a receipt? Let’s follow Alex’s train fare in this sample app.
 
