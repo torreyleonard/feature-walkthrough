@@ -1,19 +1,36 @@
 # Feature Walkthrough
 
-Turn a working feature into a narrated product demo with Codex or Claude Code. The agent follows one task through your app, records the screen at normal speed, and checks the finished MP4.
+Turn a working feature into a narrated product demo with Codex or Claude Code. The agent follows one task through your app, records the screen at normal speed, and checks the finished MP4. [Watch the 46-second example](#watch-an-example).
 
-## Install
+## Install for Codex and Claude Code
+
+```sh
+npx -y github:torreyleonard/feature-walkthrough#v1.0.0
+```
+
+Run once with [Node.js](https://nodejs.org/) 20 or later, Git and the system `tar` command. **Start a new agent session** when you see “Ready for Codex and Claude Code.”
+
+The [installer](install.mjs) sets up Python 3.12, the offline Kokoro voice, FFmpeg and ffprobe. It generates a spoken line and verifies an H.264/AAC video before installing the skill for both agents. Your agent still needs access to the app and permission to record the screen.
+
+<details>
+<summary>Supported systems, storage and updates</summary>
+
+- **macOS** on Apple silicon or Intel, **Windows** on x64, and **Linux** on x64 or ARM64 with glibc. The first run needs internet access. Allow about 1 GB of free space during setup.
+- **Local tools.** The runtime lives in `~/.feature-walkthrough`. Setup leaves your system Python, shell profile and screen permissions alone. It checks downloaded tools, model files and Python packages against pinned hashes. Narration and export run offline.
+- **Updates.** Rerun the command to repair the current version. To upgrade, run the command from the latest README. The installer stops if it finds an edited skill. Back up your changes and move the modified file aside before trying again.
+
+</details>
+
+<details>
+<summary>Already have the tools? Install just the skill or use it in one project</summary>
+
+To install the instructions alone for both agents, run the [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md). Back up local edits first.
 
 ```sh
 npx -y skills add torreyleonard/feature-walkthrough -g -a codex claude-code -y
 ```
 
-Run once with [Node.js](https://nodejs.org/) and Git to install for both agents across your projects. The [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) skips confirmation, so back up local edits before reinstalling.
-
-<details>
-<summary>Install manually or for a single project</summary>
-
-Open [SKILL.md](SKILL.md) and copy the **raw Markdown**, including the opening YAML block, into one of these locations. Create the parent directories if needed. The file contains the complete method, sample timelines, and optional narration and export code. Nothing else from this repository is needed at runtime.
+For a manual install, copy the **raw Markdown** from [SKILL.md](SKILL.md), including the opening YAML block, into one of these locations. Create the parent directories if needed. The file contains the complete method, sample timelines, and optional narration and export code. Nothing else from this repository is needed at runtime.
 
 | Agent | All your projects | Just this project |
 | --- | --- | --- |
@@ -85,8 +102,8 @@ For automatic handoffs, add this optional rule to your own `AGENTS.md` for Codex
 
 - **A real place to work.** Use a running build, an authorized test account when needed, and fictional data. A terminal and real client are enough for a command-line tool or API.
 - **Capture access.** Use an approved recorder on macOS, Windows, or Linux. Check that the agent can actually control and record the target. A headless session without a desktop cannot demonstrate a graphical workflow on its own.
-- **A voice.** Use a human recording or a local speech engine. The file includes platform examples and an optional offline Kokoro recipe for compatible Apple silicon machines with the dependencies, model and voice already available.
-- **An editor.** The included exporter needs Python 3.9 or later, FFmpeg with libx264 and AAC, and ffprobe. It uses only the Python standard library. An equivalent local editor works too.
+- **A voice.** The full install uses [Kokoro ONNX](https://github.com/thewh1teagle/kokoro-onnx) with the `am_fenrir` voice. You can also use a human recording, a system voice or an existing MLX Audio setup on Apple silicon.
+- **An editor.** The full install includes the export tools. For manual setup, the exporter needs Python 3.9 or later, FFmpeg with libx264 and AAC, and ffprobe. An equivalent local editor works too.
 
 Keep sign-ins, private tabs and notifications off camera. The included exporter ignores desktop audio unless you opt in for a particular take. Review the result before sharing. External sends and publication require specific permission.
 
@@ -95,6 +112,8 @@ Keep sign-ins, private tabs and notifications off camera. The included exporter 
 Tell the agent what you want to change. “Explain the outcome before the first click from now on” updates your writable copy. “Skip narration for this one” applies only to that recording. Keep personal preferences in your own instructions when using a shared checkout.
 
 For maintainers, edit [SKILL.md](SKILL.md) as the single source of truth. Run `python3 tests/check.py` with the export tools available. The check copies only the skill into a temporary folder, extracts its recipes, and tests the exporter on generated clips and tones. It requires neither a model download nor a screen recording. Verify the real capture and listen to the narration on the target platform when changing those steps.
+
+Run `node tests/install.mjs` to exercise the complete installer in a temporary home, including a repeat install and preservation of local edits. [artifacts.json](artifacts.json) pins the downloads for [uv](https://github.com/astral-sh/uv), [FFmpeg and ffprobe](https://github.com/eugeneware/ffmpeg-static), and the [voice model](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0). To refresh Python packages, edit [requirements.in](requirements.in) and run the command at the top of [requirements.txt](requirements.txt).
 
 Review local edits before publishing. A copied skill or downloaded ZIP stays at its current version until you update it.
 
