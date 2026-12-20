@@ -12,3 +12,18 @@ jobs:
           persist-credentials: false
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: python3 tests/check.py
+  installer:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, macos-15-intel, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: node tests/install.mjs

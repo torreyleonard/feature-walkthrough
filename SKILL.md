@@ -10,6 +10,8 @@ Show a first-time viewer how to get a useful result in the current build. Delive
 
 This file is the entire skill. All code below is optional and included here. Use the tools available on the host. The only inputs you need are the working product, authorized access and the media you create for this run. Honor exceptions and any project or user defaults for when a recording is expected.
 
+If the user ran the full installer, use its Python for both recipes below. On macOS or Linux the interpreter is `"$HOME/.feature-walkthrough/venv/bin/python"`. In PowerShell use `& "$HOME\.feature-walkthrough\venv\Scripts\python.exe"`. FFmpeg and ffprobe are beside it. Honor a preferred local setup when specified. If the private environment is absent, the manual options below work independently. Never install tools or change permissions just to run a copied skill.
+
 ## 1. Pick a story that proves the change
 
 - Read the request, project instructions and actual changes. Map each meaningful behavior to a visible action and an observable result. Start where a user would discover it. For a service, use a real client or terminal and show the resulting state.
@@ -44,7 +46,7 @@ For one line, use an installed voice or save a human recording. Choose an availa
 
 ### Optional local Kokoro voice
 
-On a compatible Apple silicon host with MLX Audio, NumPy, SoundFile and the model and voice already cached, use this offline recipe. Otherwise use any available equivalent. No specific interpreter path, voice or model is required. Save this block as `speak.py` **in the scratch directory**. Create `lines.json` from the example below, substituting your own lines. Run `python speak.py lines.json` with the appropriate Python interpreter. It writes a mono 24 kHz WAV per line and prints its length. Use a new name for each revision. The optional second value sets speed.
+The full installer prepares an offline Kokoro voice with ONNX Runtime. This recipe also works on Apple silicon with MLX Audio, NumPy, SoundFile and the model and voice already cached. Save this block as `speak.py` **in the scratch directory**. Create `lines.json` from the example below, substituting your own lines. Run `python speak.py lines.json` with the appropriate Python interpreter. It writes a mono 24 kHz WAV per line and prints its length. Use a new name for each revision. The optional second value sets speed.
 
 ```json
 {
@@ -60,17 +62,30 @@ from pathlib import Path
 os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", TOKENIZERS_PARALLELISM="false")
 import numpy as np
 import soundfile as sf
-from mlx_audio.tts.utils import load_model
 
 voice = os.getenv("WALKTHROUGH_VOICE", "am_fenrir")
-model = load_model("mlx-community/Kokoro-82M-bf16")
+models = Path(sys.prefix).parent / "models"
+onnx = models / "kokoro-v1.0.int8.onnx"
+if onnx.is_file():
+    from kokoro_onnx import Kokoro
+    model = Kokoro(str(onnx), str(models / "voices-v1.0.bin"))
+else:
+    from mlx_audio.tts.utils import load_model
+    model = load_model("mlx-community/Kokoro-82M-bf16")
+
 for key, line in json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")).items():
     if not re.fullmatch(r"[A-Za-z0-9_-]+", key):
         raise SystemExit("Use simple line names.")
     text, speed = (line, 1.025) if isinstance(line, str) else line
-    chunks = model.generate(text=text, voice=voice, speed=speed,
-                            lang_code="b" if voice.startswith("b") else "a")
-    x = np.concatenate([np.asarray(c.audio).reshape(-1) for c in chunks])
+    if onnx.is_file():
+        x, rate = model.create(text, voice=voice, speed=speed,
+                               lang="en-gb" if voice.startswith("b") else "en-us")
+        if rate != 24000:
+            raise SystemExit("Expected 24 kHz narration.")
+    else:
+        chunks = model.generate(text=text, voice=voice, speed=speed,
+                                lang_code="b" if voice.startswith("b") else "a")
+        x = np.concatenate([np.asarray(c.audio).reshape(-1) for c in chunks])
     voiced = np.flatnonzero(abs(x) > 0.008)
     if not voiced.size:
         raise SystemExit(f"Silent line {key}")
@@ -105,9 +120,12 @@ This optional recipe uses Python 3.9+ with only the standard library, FFmpeg wit
 
 ```python
 # finish.py
-import json, subprocess as sp, sys, tempfile
+import json, os, subprocess as sp, sys, tempfile
 from array import array
 from pathlib import Path
+
+if Path(sys.prefix) == Path.home() / ".feature-walkthrough" / "venv":
+    os.environ["PATH"] = str(Path(sys.executable).parent) + os.pathsep + os.environ.get("PATH", "")
 
 RATE, FPS = 24000, 30
 PCM = "f32le" if sys.byteorder == "little" else "f32be"

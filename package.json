@@ -1,0 +1,10 @@
+{
+  "name": "feature-walkthrough",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Set up the Feature Walkthrough skill and local narration and export tools.",
+  "bin": { "feature-walkthrough": "install.mjs" },
+  "files": ["SKILL.md", "install.mjs", "artifacts.json", "requirements.txt"],
+  "engines": { "node": ">=20" }
+}
