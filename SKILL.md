@@ -263,7 +263,11 @@ ffmpeg -n -v error -i walkthrough.mp4 -map 0:v:0 -map 0:a:0 -map_chapters 0 -vf 
 python finish.py compact.mp4
 ```
 
-Deliver the actual video in the conversation with a durable file link, duration, useful timestamps and a brief account of any edits, simulations or unverified paths. Get explicit permission for each external send or publication. Keep originals private and remove temporary resources you created when they are no longer needed. Leave existing services alone.
+Deliver the actual video in the conversation with a durable file link, duration, useful timestamps and a brief account of any edits, simulations or unverified paths. Keep originals private and remove temporary resources you created when they are no longer needed. Leave existing services alone.
+
+When the repository requires a walkthrough and the user has authorized opening or updating a pull request, attach the reviewed video to that PR automatically. Verify the destination and check that the recording is safe for everyone who can access the repository. Honor any explicit sharing restrictions. Get separate permission for other external sharing.
+
+On GitHub, upload the MP4 as a native attachment in the PR description using the editor or the GitHub CLI's `--attach` flag. Keep it out of Git. Place the attachment URL in its own paragraph and verify playback. If the file is too large, try the smaller export above and check it again. Report any remaining upload problem and keep the file local.
 
 ## Keep the skill current
 

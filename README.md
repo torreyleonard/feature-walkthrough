@@ -105,7 +105,9 @@ For automatic handoffs, add this optional rule to your own `AGENTS.md` for Codex
 - **A voice.** The full install uses [Kokoro ONNX](https://github.com/thewh1teagle/kokoro-onnx) with the `am_fenrir` voice. You can also use a human recording, a system voice or an existing MLX Audio setup on Apple silicon.
 - **An editor.** The full install includes the export tools. For manual setup, the exporter needs Python 3.9 or later, FFmpeg with libx264 and AAC, and ffprobe. An equivalent local editor works too.
 
-Keep sign-ins, private tabs and notifications off camera. The included exporter ignores desktop audio unless you opt in for a particular take. Review the result before sharing. External sends and publication require specific permission.
+Keep sign-ins, private tabs and notifications off camera. The included exporter ignores desktop audio unless you opt in for a particular take. Review the result before sharing.
+
+If a repository requires a walkthrough, authorizing the agent to open or update a pull request also authorizes it to attach the reviewed video to that PR. GitHub hosts the video as a PR attachment outside Git history. The agent respects any sharing limits you set and asks separately before sharing elsewhere.
 
 ## Keep it current
 
