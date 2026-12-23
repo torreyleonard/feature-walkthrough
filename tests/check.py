@@ -54,6 +54,14 @@ def check(folder):
     assert tone_at(0.1) < 25 and tone_at(0.65) > 500 and tone_at(2.1) > 500
     print("MP4 decoded. Chapters, narration and opt-in source audio passed.", flush=True)
 
+    # A screen recorder can hold its last frame until the user stops recording.
+    run(*ff, "color=size=320x180:rate=30:duration=1.6", "-c:v", "libx264", "-bf", "2",
+        "-bsf:v", "setts=duration='if(eq(N,47),13*DURATION,DURATION)'",
+        "-video_track_timescale", "30", "held.mov")
+    plan.write_text(json.dumps({"takes": [dict(take, file="held.mov")]}), encoding="utf-8")
+    run(*cli, "plan.json", "held.mp4")
+    print("Final frame held through the recorded duration.", flush=True)
+
     for changes, message in [({"voice": []}, "no audible"), ({"voice": [[1.8, "line.wav"]]}, "past"),
                              ({"voice": take["voice"] * 2}, "overlaps")]:
         plan.write_text(json.dumps({"takes": [dict(take, **changes)]}), encoding="utf-8")

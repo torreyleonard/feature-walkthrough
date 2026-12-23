@@ -199,7 +199,7 @@ def render(plan, output, tmp):
             cmd.extend(["-i", src])
             filters.append(f"[{n}:v:0]setpts=PTS-STARTPTS,fps={FPS},"
                            "pad=ceil(iw/2)*2:ceil(ih/2)*2,setsar=1,format=yuv420p,"
-                           f"tpad=stop_mode=clone:stop=1,trim=end_frame={count}[v{n}]")
+                           f"tpad=stop_mode=clone:stop=-1,trim=end_frame={count}[v{n}]")
             mix(base, take, count * RATE // FPS).tofile(fp)
             for seconds, label in take.get("chapters", []):
                 at = round((frames / FPS + seconds) * 1000)
