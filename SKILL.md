@@ -21,14 +21,18 @@ If the user ran the full installer, use its Python for both recipes below. On ma
 
 ## 2. Record the real interaction
 
-Use a private scratch directory outside the project. Keep the raw takes for corrections. Use a quiet desktop, readable type, real window chrome, a visible pointer and enough space for menus and floating panels. Close unrelated windows and exclude notifications, credentials, private tabs, clipboard contents, customer data and incidental audio. Complete sensitive sign-in steps off camera.
+Use a private scratch directory outside the project. Keep the raw takes for corrections. Complete sensitive sign-in steps off camera.
 
-Use a permitted recorder on the machine running the product. Never grant yourself permissions. Take a short proof first and inspect it for missing overlays, unreadable text and unwanted sound. Choose even dimensions, use the same size across takes and aim for 30 fps.
+**Frame the real desktop.** For graphical walkthroughs, record the desktop with the app in a normal, unmaximized window. Leave a visible margin of wallpaper around the scene. Keep the full foreground window in view, including its title bar, corners and natural shadow. When a second window helps tell the story, offset it behind the first so viewers can recognize both. For example, let the conversation list peek out from behind an open call. Keep the active window large enough to read and leave room for menus and floating panels.
 
-- **macOS** — Use the system recorder or ScreenCaptureKit. For floating panels, capture the authorized apps together. An app filter may include other windows, so use an isolated browser process. For a private region, an example 20-second capture is `screencapture -v -C -R80,80,1280,800 -V20 take.mov`. Measure the rectangle first. Everything inside it can appear.
-- **Windows** — Use a permitted region recorder such as Snipping Tool or a configured OBS scene. Confirm that popovers and secondary windows appear.
-- **Linux** — Use the desktop recorder or an approved OBS source. On Wayland, use the desktop capture portal if available.
-- **Remote or headless** — Use an authorized graphical session on the target or record the real command-line workflow. If the requested surface cannot be recorded, report that limitation and the smallest missing requirement. Never substitute a mock or screenshot sequence.
+Capture the display or a region that includes the surrounding desktop. Avoid browser-only recordings and crops flush with the window edges. Never add a fake desktop, window frame or shadow in editing. Use a clean desktop or filter the capture to hide unrelated windows, personal files, notifications, credentials, private tabs and clipboard contents. Keep customer data and incidental audio out. If you cannot safely show the desktop, explain the limitation before using a different framing.
+
+Use a permitted recorder on the machine running the product. Never grant yourself permissions. Choose even dimensions, keep the same size across takes and aim for 30 fps. Record a short proof with a visible pointer and open the widest menu or panel. Check the edges, text size, privacy and audio at playback size before the full take.
+
+- On **macOS**, use the system recorder or a ScreenCaptureKit display capture. Check that the wallpaper, window shadows and relevant floating panels survive any filters. An app filter may include other windows, so use an isolated browser process.
+- On **Windows**, use Snipping Tool with a region around the windows or an approved OBS display capture. Confirm that popovers and secondary windows appear.
+- On **Linux**, use the desktop recorder or an approved OBS display capture. On Wayland, use the desktop capture portal if available.
+- For **remote or headless** work, use an authorized desktop on the target for a graphical workflow. For a command-line task, record the real terminal session. If the requested surface cannot be recorded, report what is missing. Never substitute a mock or screenshot sequence.
 
 Start timing when recording actually begins. Drive real controls. Wait for focus to settle after window or tab changes and verify typed text before saving. Keep clicks, loading feedback, gestures, transitions and normal response times. Prefer one take even across features. Only cut at major changes of role or workflow, or to skip a substantial wait. Acknowledge skipped waits and show the real outcome. No speed-ups, artificial zooms, decorative overlays or jump cuts between clicks.
 
@@ -254,7 +258,7 @@ verify(Path(sys.argv[-1]))
 
 ## 5. Review and deliver
 
-Watch the final file all the way through at its intended size. Verify the opening, each chapter and cut, the final state, and any windows that might reveal private details. Listen for clipping, drift, mispronunciation and pauses. Check that each claim matches what happens on screen. The exporter decodes both tracks, flags a duration mismatch over 0.15 seconds and reports quiet gaps of 1.7 seconds or longer. Aim for even speech around −17 LUFS with headroom. Review any gaps in context.
+Watch the final file all the way through at its intended size. Check that the desktop remains visible, the active window and popovers stay in frame, and text stays readable through each transition. Check the opening, each chapter and cut, and the final state for private details. Listen for clipping, drift, mispronunciation and pauses. Check that each claim matches what happens on screen. The exporter decodes both tracks, flags a duration mismatch over 0.15 seconds and reports quiet gaps of 1.7 seconds or longer. Aim for even speech around −17 LUFS with headroom. Review any gaps in context.
 
 For a smaller copy, preserve the master and verify the derivative again. Check that text stays readable.
 
@@ -263,7 +267,7 @@ ffmpeg -n -v error -i walkthrough.mp4 -map 0:v:0 -map 0:a:0 -map_chapters 0 -vf 
 python finish.py compact.mp4
 ```
 
-Deliver the actual video in the conversation with a durable file link, duration, useful timestamps and a brief account of any edits, simulations or unverified paths. Keep originals private and remove temporary resources you created when they are no longer needed. Leave existing services alone.
+Deliver the actual video in the conversation with a durable file link, duration, useful timestamps and a brief account of any edits, simulations or unverified paths. Verify that the attachment or link is available in the chat, even when you recorded on a different computer. Keep originals private and remove temporary resources you created when they are no longer needed. Leave existing services alone.
 
 When the repository requires a walkthrough and the user has authorized opening or updating a pull request, attach the reviewed video to that PR automatically. Verify the destination and check that the recording is safe for everyone who can access the repository. Honor any explicit sharing restrictions. Get separate permission for other external sharing.
 
